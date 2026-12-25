@@ -1,3 +1,8 @@
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -21,24 +26,31 @@
     </header>
 
     <!-- 1. GESTION DES CATÉGORIES -->
+     
     <section id="categories" class="bg-white p-6 rounded border space-y-4">
       <h2 class="text-lg font-semibold border-b pb-2">Gestion des catégories</h2>
 
-      <!-- Message de confirmation (statique) -->
-      <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-2 rounded text-sm">
-        Catégorie ajoutée avec succès.
-      </div>
 
-      <!-- Formulaire -->
-      <form class="space-y-3">
+       <?php
+            ini_set('display_errors', 1);
+            error_reporting(E_ALL);
+        require 'categorieCreation.php';
+        require 'alert.php';
+        // include 'categorieEdit.php';
+        require 'categorieDelete.php';
+       ?>
+     
+      <form class="space-y-3" method="post" action="categorieCreation.php">
+        
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="hidden" name="id" value="<?php echo $id; ?>">
           <div>
             <label class="block text-sm font-medium mb-1">Nom de la catégorie *</label>
-            <input type="text" required placeholder="Ex: Électronique" class="w-full border rounded px-3 py-2 text-sm">
+            <input type="text" placeholder="Ex: Électronique" class="w-full border rounded px-3 py-2 text-sm" name="nom" value="<?php echo $nom; ?>">
           </div>
           <div>
             <label class="block text-sm font-medium mb-1">Description</label>
-            <input type="text" placeholder="Brève description" class="w-full border rounded px-3 py-2 text-sm">
+            <input type="text" placeholder="Brève description" class="w-full border rounded px-3 py-2 text-sm" name="description" value="<?php echo $description; ?>">
           </div>
         </div>
         <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded text-sm hover:bg-blue-700">
