@@ -36,8 +36,8 @@
             error_reporting(E_ALL);
         require 'categorieCreation.php';
         require 'alert.php';
-        // include 'categorieEdit.php';
         require 'categorieDelete.php';
+
        ?>
      
       <form class="space-y-3" method="post" action="categorieCreation.php">
@@ -53,7 +53,7 @@
             <input type="text" placeholder="Brève description" class="w-full border rounded px-3 py-2 text-sm" name="description" value="<?php echo $description; ?>">
           </div>
         </div>
-        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded text-sm hover:bg-blue-700">
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded text-sm hover:bg-blue-700" name="submit-new">
           Enregistrer la catégorie
         </button>
       </form>
@@ -63,7 +63,6 @@
         <table class="w-full text-sm text-left border">
           <thead class="bg-gray-50 border-b">
             <tr>
-              <th class="p-2 border-r">ID</th>
               <th class="p-2 border-r">Nom</th>
               <th class="p-2 border-r">Description</th>
               <th class="p-2">Actions</th>

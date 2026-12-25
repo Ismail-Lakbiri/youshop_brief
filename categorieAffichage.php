@@ -8,7 +8,6 @@
         $rows = $response->fetchAll(PDO::FETCH_ASSOC);
         foreach($rows as $row) {
                 echo "<tr class='border-b'>
-  <td class='p-2 border-r'>$row[id]</td>
   <td class='p-2 border-r font-medium'> $row[nom] </td>
   <td class='p-2 border-r'>$row[description]</td>
   <td class='p-2 space-x-2'>

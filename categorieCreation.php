@@ -9,8 +9,9 @@ $success_text = "";
         $passwrd = '';
         $pdo = new PDO($database_name, $user, $passwrd);
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nom = trim($_POST["nom"]);
-    $description = trim($_POST["description"]);
+            if (isset($_POST['submit-new'])){
+        $nom = trim($_POST["nom"]);
+        $description = trim($_POST["description"]);
         if (empty($nom) || empty($description)) {
             session_start();
             $_SESSION['flash_message'] = "empty fields";
@@ -24,7 +25,7 @@ $success_text = "";
             $description = "";
             exit();
         }
-        
+        }
     }
 
     } catch (PDOException $error) {

@@ -1,5 +1,4 @@
 <?php
-
 $id = "";
 $nom = "";
 $description = "";
@@ -7,7 +6,9 @@ $host = "mysql:host=localhost;dbname=you_shop";
 $user = "root";
 $passwrd = "";
 $connection = new PDO ($host, $user, $passwrd);
-if ($_SERVER['REQUEST_METHOD'] == 'GET') {
+try {
+
+    if ($_SERVER['REQUEST_METHOD'] == 'GET') {
     if (!isset($_GET["id"])) {
         header("location: index.php");
         exit;
@@ -20,24 +21,33 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
     $nom = $result["nom"];
     $description = $result["description"];
 
-    if($_SERVER['REQUEST_METHOD'] == 'POST'){
-        $id = $_POST["id"];
-        $nom = $_POST["nom"];
-        $description = $_POST["description"];
-        
-        if (empty($nom) || empty($description)) {
-            $error_text = "all fields are required";
-        }
 
-        $stmt = $connection -> prepare("UPDATE categories SET nom = :nom, description = :description WHERE id = :id");
-        $stmt -> bindParam(":nom", $nom);
-        $stmt -> bindParam(":description", $description);
-        $stmt -> bindParam(":id", $id);
-        $stmt -> execute();
-        var_dump($_SERVER['REQUEST_METHOD']);
-        header('Location: index.php');
-        exit;
+}
+    if($_SERVER['REQUEST_METHOD'] == 'POST'){
+        // if (isset($_POST['submit-modification'])) {
+
+            $id = $_POST["id"];
+            $nom = $_POST["nom"];
+            $description = $_POST["description"];
+
+
+            if (empty($nom) || empty($description)) {
+                $error_text = "all fields are required";
+            }
+
+            $stmt = $connection -> prepare('UPDATE categories SET nom = :nom, description = :description WHERE id = :id');
+            $stmt -> bindParam(':nom', $nom);
+            $stmt -> bindParam(':description', $description);
+            $stmt -> bindParam(':id', $id);
+            $stmt -> execute();
+
+            header('Location: index.php');
+            exit;
+        // }
+        
     }
+} catch (PDOException $e) {
+    echo $e;
 }
     ?>
     
@@ -52,8 +62,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
     <body>
             <section id="categories" class="bg-white p-6 rounded border space-y-4">
       <h2 class="text-lg font-semibold border-b pb-2">Gestion des catégories</h2>
-        <form class="space-y-3" method="post" action="categorieCreation.php">
-        
+        <form class="space-y-3" method="post" action="categorieEdit.php">
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <input type="hidden" name="id" value="<?php echo $id; ?>">
           <div>
@@ -65,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
             <input type="text" placeholder="Brève description" class="w-full border rounded px-3 py-2 text-sm" name="description" value="<?php echo $description; ?>">
           </div>
         </div>
-        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded text-sm hover:bg-blue-700">
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded text-sm hover:bg-blue-700" name="submit-modification">
           Enregistrer la catégorie
         </button>
       </form>
